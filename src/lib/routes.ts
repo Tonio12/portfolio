@@ -15,8 +15,8 @@ export const routes = {
   
   // External routes and contact info
   social: {
-    github: "https://github.com/yourUsername",
-    linkedin: "https://linkedin.com/in/yourUsername",
+    github: "https://github.com/Tonio12",
+    linkedin: "https://www.linkedin.com/in/jaf-nelson/",
     twitter: "https://twitter.com/An_toni1",
   },
   

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Github, Linkedin, Twitter, Download, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { experience, skills } from "@/lib/work";
 
 // Image imports
 const image1 = "/images/formal.webp";
@@ -74,151 +75,88 @@ export default function About() {
         {/* Photo Gallery */}
         <Photos />
         
-        {/*  Sections Side by Side */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-          {/* Work Experience */}
-          <motion.div 
-            className="border border-[#b69121]/30 dark:border-[#b69121]/20 rounded-xl p-6 shadow-sm"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h2 className="text-2xl font-semibold mb-4">Experience</h2>
-            <div className="space-y-5 mb-6 max-h-[400px] overflow-y-auto pr-2">
-              <div>
-                <h3 className="font-medium">Software Engineer</h3>
-                <p className="text-sm text-muted-foreground">Akadenia • 07/2024 - Present • California, US</p>
-              </div>
-              
-              <div>
-                <h3 className="font-medium">Mobile Developer</h3>
-                <p className="text-sm text-muted-foreground">Axxend Corporation • 08/2024 - Present • Accra, Ghana</p>
-              </div>
-              
-              <div>
-                <h3 className="font-medium">Software Developer (Contract)</h3>
-                <p className="text-sm text-muted-foreground">Freelance • 04/2025 - Present • Ghana</p>
-              </div>
-              
-              <div>
-                <h3 className="font-medium">STEM Facilitator</h3>
-                <p className="text-sm text-muted-foreground">Makerplace • 11/2022 - 02/2024 • Accra, Ghana</p>
-              </div>
-              
-              <div>
-                <h3 className="font-medium">Web Developer</h3>
-                <p className="text-sm text-muted-foreground">Cambridge Center for Excellence • 06/2021 - 06/2022 • Accra, Ghana</p>
-              </div>
-            </div>
-            
-            <Button 
-              className="flex items-center bg-[#b69121] hover:bg-[#b69121]/90 text-white"
-              asChild
-            >
-              <a 
-                href="https://drive.google.com/file/d/16AdC2qb2cpa6N8RlzaPgEt-XXBAqkgIO/view?usp=sharing" 
-                target="_blank" 
+        {/* Experience, newest first */}
+        <section className="mt-20 md:mt-28">
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Experience</h2>
+          <ol className="mt-10">
+            {experience.map((role) => (
+              <li
+                key={`${role.company}-${role.when}`}
+                className="grid gap-x-10 gap-y-2 border-t border-border py-7 md:grid-cols-12"
+              >
+                <p className="text-sm text-muted-foreground md:col-span-3 md:pt-1">{role.when}</p>
+                <div className="md:col-span-9">
+                  <h3 className="text-xl font-medium">
+                    {role.title}, {role.company}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{role.place}</p>
+                  <p className="mt-3 max-w-[64ch] leading-relaxed">{role.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="border-t border-border pt-8">
+            <Button className="bg-[#926c15] hover:bg-[#76520e] text-white" asChild>
+              <a
+                href="https://drive.google.com/file/d/16AdC2qb2cpa6N8RlzaPgEt-XXBAqkgIO/view?usp=sharing"
+                target="_blank"
                 rel="noopener noreferrer"
               >
                 <Download className="mr-2 h-4 w-4" />
                 Download CV
               </a>
             </Button>
-          </motion.div>
-          
-          {/* Social Links */}
-          <motion.div 
-            className="border border-[#b69121]/30 dark:border-[#b69121]/20 rounded-xl p-6 shadow-sm"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <h2 className="text-2xl font-semibold mb-4">Connect With Me</h2>
-            <div className="space-y-4">
-              <Link href="https://github.com/Tonio12" target="_blank" rel="noopener noreferrer" className="flex items-center text-muted-foreground hover:text-foreground transition-colors">
-                <Github className="mr-2 h-5 w-5" />
-                <span>GitHub</span>
-              </Link>
-              <Link href="https://www.linkedin.com/in/jaf-nelson/" target="_blank" rel="noopener noreferrer" className="flex items-center text-muted-foreground hover:text-foreground transition-colors">
-                <Linkedin className="mr-2 h-5 w-5" />
-                <span>LinkedIn</span>
-              </Link>
-              <Link href="https://x.com/An_toni1" target="_blank" rel="noopener noreferrer" className="flex items-center text-muted-foreground hover:text-foreground transition-colors">
-                <Twitter className="mr-2 h-5 w-5" />
-                <span>Twitter</span>
-              </Link>
-              <Link href="mailto:nelson.antonio.an@gmail.com" className="flex items-center text-muted-foreground hover:text-foreground transition-colors">
-                <Mail className="mr-2 h-5 w-5" />
-                <span>Email</span>
-              </Link>
-            </div>
-          </motion.div>
-          
-          {/* Education and Skills */}
-          <motion.div 
-            className="border border-[#b69121]/30 dark:border-[#b69121]/20 rounded-xl p-6 shadow-sm"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <h2 className="text-2xl font-semibold mb-4">Education & Skills</h2>
-            <div className="space-y-6 max-h-[400px] overflow-y-auto pr-2">
-              {/* Education */}
-              <div>
-                <h3 className="font-medium">Education</h3>
-                <div className="mt-2">
-                  <h4 className="text-sm font-medium">Bachelor of Science in Engineering (Computer Engineering)</h4>
-                  <p className="text-sm text-muted-foreground">University of Ghana • 08/2018 - 10/2022</p>
-                  <a 
-                    href="https://www.ug.edu.gh/" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="text-xs text-[#b69121] hover:underline mt-1 inline-block"
-                  >
-                    www.ug.edu.gh
-                  </a>
+          </div>
+        </section>
+
+        {/* Skills and education */}
+        <section className="mt-20 grid gap-x-10 gap-y-12 md:mt-28 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <h2 className="text-3xl font-semibold tracking-tight">Skills</h2>
+            <dl className="mt-8 space-y-5">
+              {skills.map((set) => (
+                <div key={set.group} className="grid gap-1 sm:grid-cols-3 sm:gap-6">
+                  <dt className="text-sm font-medium text-[#926c15] dark:text-[#edc531]">{set.group}</dt>
+                  <dd className="sm:col-span-2">{set.items.join(", ")}</dd>
                 </div>
-              </div>
-              
-              {/* Language Skills */}
-              <div>
-                <h3 className="font-medium">Language Skills</h3>
-                <p className="text-sm mt-2">
-                  <span className="text-muted-foreground">Mother tongue:</span> English
-                </p>
-              </div>
-              
-              {/* Technical Skills */}
-              <div>
-                <h3 className="font-medium">Technical Skills</h3>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {[
-                    "JavaScript", 
-                    "Node.js", 
-                    "Express.js", 
-                    "React/Next.js",
-                    "React Native",
-                    "MongoDB", 
-                    "SQL", 
-                    "GraphQL", 
-                    "PostgreSQL", 
-                    "HTML5", 
-                    "CSS", 
-                    "jQuery", 
-                    "Zoom"
-                  ].map((skill) => (
-                    <span 
-                      key={skill} 
-                      className="bg-[#b69121]/10 dark:bg-[#b69121]/20 text-[#b69121] dark:text-[#edc531] rounded-full px-3 py-1 text-xs font-medium"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="md:col-span-5">
+            <h2 className="text-3xl font-semibold tracking-tight">Education</h2>
+            <p className="mt-8 font-medium">BSc Engineering, Computer Engineering</p>
+            <p className="mt-1 text-sm text-muted-foreground">University of Ghana, 2018 to 2022</p>
+
+            <h2 className="mt-12 text-3xl font-semibold tracking-tight">Find me</h2>
+            <ul className="mt-8 space-y-4">
+              <li>
+                <Link href="https://github.com/Tonio12" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-[#926c15] dark:hover:text-[#edc531] transition-colors">
+                  <Github className="mr-2 h-5 w-5" />
+                  GitHub
+                </Link>
+              </li>
+              <li>
+                <Link href="https://www.linkedin.com/in/jaf-nelson/" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-[#926c15] dark:hover:text-[#edc531] transition-colors">
+                  <Linkedin className="mr-2 h-5 w-5" />
+                  LinkedIn
+                </Link>
+              </li>
+              <li>
+                <Link href="https://x.com/An_toni1" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-[#926c15] dark:hover:text-[#edc531] transition-colors">
+                  <Twitter className="mr-2 h-5 w-5" />
+                  Twitter
+                </Link>
+              </li>
+              <li>
+                <Link href="mailto:nelson.antonio.an@gmail.com" className="flex items-center hover:text-[#926c15] dark:hover:text-[#edc531] transition-colors">
+                  <Mail className="mr-2 h-5 w-5" />
+                  Email
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
       </motion.div>
     </div>
   );

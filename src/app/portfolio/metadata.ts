@@ -3,7 +3,7 @@ import { routes } from "@/lib/routes";
 
 export default createMetadata({
   title: "Portfolio",
-  description: "Explore Antonio Nelson's portfolio of projects spanning web development, mobile applications, and blockchain technology.",
+  description: "Case studies from Antonio Nelson's work on production web, mobile, AI and machine learning systems.",
   path: routes.portfolio,
   ogImage: "/images/portfolio-og.jpg" // Replace with an actual image path when available
 }); 

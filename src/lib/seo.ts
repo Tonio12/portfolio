@@ -10,8 +10,8 @@ export const defaultMetadata: Metadata = {
     default: "Antonio Nelson | Software Engineer",
     template: "%s | Antonio Nelson"
   },
-  description: "Software Engineer specializing in web and mobile development.",
-  keywords: ["Software Engineer", "Web Developer", "Mobile Developer", "React", "Flutter", "Blockchain", "Web3"],
+  description: "Software engineer in Accra, Ghana, building production web, mobile and AI systems, with a background in machine learning.",
+  keywords: ["Software Engineer", "Machine Learning", "AI Systems", "Python", "TypeScript", "React", "React Native", "Flutter", "Ghana"],
   authors: [{ name: "Antonio Nelson" }],
   creator: "Antonio Nelson",
   publisher: "Antonio Nelson",
@@ -26,7 +26,7 @@ export const defaultMetadata: Metadata = {
     url: siteUrl,
     siteName: "Antonio Nelson Portfolio",
     title: "Antonio Nelson | Software Engineer",
-    description: "Software Engineer specializing in web and mobile development, React, Flutter",
+    description: "Production web, mobile and AI systems, with a background in machine learning.",
     images: [
       {
         url: `${siteUrl}/og-image.jpg`, // Default OG image
@@ -39,7 +39,7 @@ export const defaultMetadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Antonio Nelson | Software Engineer",
-    description: "Software Engineer specializing in web and mobile development, React, Flutter, and blockchain technologies.",
+    description: "Production web, mobile and AI systems, with a background in machine learning.",
     images: [`${siteUrl}/og-image.jpg`],
     creator: "@An_toni1", // Replace with your Twitter handle
   },
