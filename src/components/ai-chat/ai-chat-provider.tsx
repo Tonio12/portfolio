@@ -14,7 +14,7 @@ const SiteChat = dynamic(() => import("./site-chat"), { ssr: false });
 // The site key is public by design. It only works on this site's domain and
 // on localhost, so it can sit in the code as the default.
 const SITE_KEY =
-  process.env.NEXT_PUBLIC_TENSORPASS_SITE_KEY ?? "tpk_jI6nJbaU8LoW1sURFCvdtwfC";
+  process.env.NEXT_PUBLIC_TENSORPASS_SITE_KEY ?? "tpk_pmcQ6l6yETK7twU6pcrl_7Qy";
 
 function createClient() {
   return new AiConnect({
