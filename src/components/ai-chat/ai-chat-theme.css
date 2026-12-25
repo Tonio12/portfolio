@@ -1,0 +1,13 @@
+/* The chat takes the site's gold accent. These tokens come from AI Connect. */
+:root {
+  --aic-accent: #b69121;
+  --aic-accent-ink: #ffffff;
+  --aic-focus: #b69121;
+  --aic-font: var(--font-body), system-ui, sans-serif;
+}
+
+.dark {
+  --aic-accent: #edc531;
+  --aic-accent-ink: #1a1a1a;
+  --aic-focus: #edc531;
+}

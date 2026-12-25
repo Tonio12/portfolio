@@ -231,8 +231,16 @@ export const experience: Role[] = [
 
 export const skills: { group: string; items: string[] }[] = [
   {
-    group: "Software",
-    items: ["TypeScript", "JavaScript", "Node.js", "Express", "React", "Next.js", "React Native", "Flutter"],
+    group: "Backend",
+    items: ["Python", "FastAPI", "SQLAlchemy", "Celery", "Node.js", "Express", "Fastify", "REST APIs"],
+  },
+  {
+    group: "Frontend and mobile",
+    items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "React Native", "Flutter"],
+  },
+  {
+    group: "AI applications",
+    items: ["OpenAI and Anthropic SDKs", "Azure OpenAI", "Retrieval with pgvector", "Speech to text"],
   },
   {
     group: "Machine learning and data",
@@ -240,11 +248,11 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Data stores",
-    items: ["PostgreSQL", "MongoDB"],
+    items: ["PostgreSQL", "MongoDB", "Redis"],
   },
   {
     group: "Cloud and delivery",
-    items: ["Azure Linux VMs", "Nginx", "PM2", "GitHub Actions", "Git"],
+    items: ["Docker", "Azure Linux VMs", "Nginx", "PM2", "GitHub Actions", "Git"],
   },
   {
     group: "Hardware",

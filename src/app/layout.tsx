@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/header";
 import { defaultMetadata } from "@/lib/seo";
 import { Analytics } from "@/components/analytics";
+import { AiChatProvider } from "@/components/ai-chat/ai-chat-provider";
 
 const notoSerif = Noto_Serif({
   variable: "--font-heading",
@@ -40,10 +41,12 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <Header />
-            <main className="pt-24 px-4">
-              {children}
-            </main>
+            <AiChatProvider>
+              <Header />
+              <main className="pt-24 px-4">
+                {children}
+              </main>
+            </AiChatProvider>
           </ThemeProvider>
           
         {/* Client-side analytics */}
